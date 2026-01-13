@@ -16,6 +16,86 @@
             background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
             color: #fff;
             min-height: 100vh;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Curseur personnalisé */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #4facfe;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease;
+            box-shadow: 0 0 20px rgba(79, 172, 254, 0.6);
+            transform: translate(-50%, -50%);
+        }
+
+        .custom-cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #4facfe;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.6;
+            box-shadow: 0 0 15px rgba(79, 172, 254, 0.8);
+            transform: translate(-50%, -50%);
+        }
+
+        .custom-cursor.click {
+            transform: translate(-50%, -50%) scale(1.5);
+            background: rgba(79, 172, 254, 0.3);
+        }
+
+        /* Effet de clic */
+        .click-ripple {
+            position: fixed;
+            border: 2px solid #4facfe;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9997;
+            animation: ripple 0.6s ease-out;
+        }
+
+        @keyframes ripple {
+            from {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            to {
+                width: 100px;
+                height: 100px;
+                opacity: 0;
+            }
+        }
+
+        /* Particules au survol */
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #4facfe;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9996;
+            animation: float 1.5s ease-out forwards;
+        }
+
+        @keyframes float {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-50px) scale(0);
+            }
         }
 
         header {
@@ -24,6 +104,9 @@
             text-align: center;
             backdrop-filter: blur(10px);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         h1 {
@@ -90,13 +173,14 @@
             }
         }
 
-        .pdf-viewer {
+        .pdf-page {
             width: 100%;
-            height: 80vh;
-            border: none;
+            max-width: 900px;
+            margin: 20px auto;
+            display: block;
             border-radius: 10px;
-            background: white;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            background: white;
         }
 
         .sommaire-grid {
@@ -158,58 +242,69 @@
             border-bottom: 2px solid #4facfe;
         }
 
-        .info-box {
-            background: rgba(79, 172, 254, 0.1);
-            border-left: 4px solid #4facfe;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 8px;
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            gap: 20px;
         }
 
-        .error-message {
+        .nav-page-btn {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: #0f2027;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+            flex: 1;
+            max-width: 250px;
+        }
+
+        .nav-page-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(79, 172, 254, 0.5);
+        }
+
+        .nav-page-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .nav-center {
+            text-align: center;
+            color: #4facfe;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        canvas {
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            background: white;
+        }
+
+        .loading {
             text-align: center;
             padding: 40px;
-            background: rgba(255, 100, 100, 0.2);
-            border: 2px solid #ff6464;
-            border-radius: 12px;
-            margin: 20px 0;
-        }
-
-        .error-message h3 {
-            color: #ff6464;
-            margin-bottom: 15px;
-        }
-
-        .instructions {
-            background: rgba(255, 255, 255, 0.08);
-            padding: 25px;
-            border-radius: 12px;
-            margin: 20px 0;
-            line-height: 1.8;
-        }
-
-        .instructions h3 {
-            color: #00f2fe;
-            margin-bottom: 15px;
-        }
-
-        .instructions ol {
-            margin-left: 25px;
-        }
-
-        .instructions li {
-            margin: 10px 0;
-        }
-
-        .instructions code {
-            background: rgba(79, 172, 254, 0.2);
-            padding: 2px 8px;
-            border-radius: 4px;
             color: #4facfe;
+            font-size: 1.2em;
         }
     </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
+    <!-- Curseur personnalisé -->
+    <div class="custom-cursor" id="cursor"></div>
+    
     <header>
         <h1>🌍 LA TERRE</h1>
         <p style="font-size: 1.2em; color: #a0d8f1;">Un Astre Singulier</p>
@@ -223,20 +318,18 @@
         <!-- Page d'accueil (Page 1 du PDF) -->
         <section id="accueil" class="active">
             <h2 class="page-title">Page de Garde</h2>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=1" type="application/pdf"></iframe>
-            
-            <div class="info-box" style="margin-top: 20px;">
-                <h3>⚠️ Si le PDF ne s'affiche pas :</h3>
-                <p>1. Assurez-vous que le fichier <code>La Terre.pdf</code> est dans le même dossier que <code>index.html</code></p>
-                <p>2. Sur GitHub Pages, le PDF doit être uploadé dans votre dépôt</p>
-                <p>3. Vérifiez que le nom du fichier est exactement : <strong>La Terre.pdf</strong></p>
+            <div id="page-1-container"></div>
+            <div class="navigation-buttons">
+                <button class="nav-page-btn" disabled>← Chapitre précédent</button>
+                <div class="nav-center">Page de garde</div>
+                <button class="nav-page-btn" onclick="showPage('sommaire')">Chapitre suivant →</button>
             </div>
         </section>
 
         <!-- Sommaire (Page 2 du PDF) -->
         <section id="sommaire">
             <h2 class="page-title">Sommaire</h2>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=2" type="application/pdf"></iframe>
+            <div id="page-2-container"></div>
             
             <div class="sommaire-grid">
                 <button class="sommaire-btn" onclick="showPage('intro')">
@@ -276,86 +369,305 @@
                     Conclusion
                 </button>
             </div>
+            <div class="navigation-buttons">
+                <button class="nav-page-btn" onclick="showPage('accueil')">← Chapitre précédent</button>
+                <div class="nav-center">Sommaire</div>
+                <button class="nav-page-btn" onclick="showPage('intro')">Chapitre suivant →</button>
+            </div>
         </section>
 
         <!-- 0 - Introduction (Page 3) -->
         <section id="intro">
             <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
             <h2 class="page-title">0 - Introduction</h2>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=3" type="application/pdf"></iframe>
+            <div id="page-3-container"></div>
+            <div class="navigation-buttons">
+                <button class="nav-page-btn" onclick="showPage('sommaire')">← Chapitre précédent</button>
+                <div class="nav-center">Chapitre 0</div>
+                <button class="nav-page-btn" onclick="showPage('forme')">Chapitre suivant →</button>
+            </div>
         </section>
 
         <!-- 01 - La forme de la Terre (Pages 4-5) -->
         <section id="forme">
             <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
             <h2 class="page-title">01 - La forme de la Terre</h2>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=4" type="application/pdf" style="margin-bottom: 20px;"></iframe>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=5" type="application/pdf"></iframe>
+            <div id="page-4-container"></div>
+            <div id="page-5-container"></div>
+            <div class="navigation-buttons">
+                <button class="nav-page-btn" onclick="showPage('intro')">← Chapitre précédent</button>
+                <div class="nav-center">Chapitre 1</div>
+                <button class="nav-page-btn" onclick="showPage('reperage')">Chapitre suivant →</button>
+            </div>
         </section>
 
         <!-- 02 - Se repérer sur Terre (Page 6) -->
         <section id="reperage">
             <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
             <h2 class="page-title">02 - Se repérer sur Terre</h2>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=6" type="application/pdf"></iframe>
+            <div id="page-6-container"></div>
+            <div class="navigation-buttons">
+                <button class="nav-page-btn" onclick="showPage('forme')">← Chapitre précédent</button>
+                <div class="nav-center">Chapitre 2</div>
+                <button class="nav-page-btn" onclick="showPage('metre')">Chapitre suivant →</button>
+            </div>
         </section>
 
         <!-- 03 - Circonférence & Mètre (Pages 7-10) -->
         <section id="metre">
             <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
             <h2 class="page-title">03 - La circonférence de la Terre pour définir le mètre</h2>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=7" type="application/pdf" style="margin-bottom: 20px;"></iframe>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=8" type="application/pdf" style="margin-bottom: 20px;"></iframe>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=9" type="application/pdf" style="margin-bottom: 20px;"></iframe>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=10" type="application/pdf"></iframe>
+            <div id="page-7-container"></div>
+            <div id="page-8-container"></div>
+            <div id="page-9-container"></div>
+            <div id="page-10-container"></div>
+            <div class="navigation-buttons">
+                <button class="nav-page-btn" onclick="showPage('reperage')">← Chapitre précédent</button>
+                <div class="nav-center">Chapitre 3</div>
+                <button class="nav-page-btn" onclick="showPage('place')">Chapitre suivant →</button>
+            </div>
         </section>
 
         <!-- 04 - Place de la Terre & Lune (Pages 11-15) -->
         <section id="place">
             <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
             <h2 class="page-title">04 - La place de la Terre & L'aspect de la Lune</h2>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=11" type="application/pdf" style="margin-bottom: 20px;"></iframe>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=12" type="application/pdf" style="margin-bottom: 20px;"></iframe>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=13" type="application/pdf" style="margin-bottom: 20px;"></iframe>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=14" type="application/pdf" style="margin-bottom: 20px;"></iframe>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=15" type="application/pdf"></iframe>
+            <div id="page-11-container"></div>
+            <div id="page-12-container"></div>
+            <div id="page-13-container"></div>
+            <div id="page-14-container"></div>
+            <div id="page-15-container"></div>
+            <div class="navigation-buttons">
+                <button class="nav-page-btn" onclick="showPage('metre')">← Chapitre précédent</button>
+                <div class="nav-center">Chapitre 4</div>
+                <button class="nav-page-btn" onclick="showPage('age')">Chapitre suivant →</button>
+            </div>
         </section>
 
         <!-- 05 - Âge de la Terre (Pages 16-20) -->
         <section id="age">
             <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
             <h2 class="page-title">05 - L'âge de la Terre</h2>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=16" type="application/pdf" style="margin-bottom: 20px;"></iframe>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=17" type="application/pdf" style="margin-bottom: 20px;"></iframe>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=18" type="application/pdf" style="margin-bottom: 20px;"></iframe>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=19" type="application/pdf" style="margin-bottom: 20px;"></iframe>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=20" type="application/pdf"></iframe>
+            <div id="page-16-container"></div>
+            <div id="page-17-container"></div>
+            <div id="page-18-container"></div>
+            <div id="page-19-container"></div>
+            <div id="page-20-container"></div>
+            <div class="navigation-buttons">
+                <button class="nav-page-btn" onclick="showPage('place')">← Chapitre précédent</button>
+                <div class="nav-center">Chapitre 5</div>
+                <button class="nav-page-btn" onclick="showPage('eau')">Chapitre suivant →</button>
+            </div>
         </section>
 
         <!-- 06 - Eau liquide (Pages 21-22) -->
         <section id="eau">
             <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
             <h2 class="page-title">06 - L'eau liquide : indispensable à la vie sur Terre</h2>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=21" type="application/pdf" style="margin-bottom: 20px;"></iframe>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=22" type="application/pdf"></iframe>
+            <div id="page-21-container"></div>
+            <div id="page-22-container"></div>
+            <div class="navigation-buttons">
+                <button class="nav-page-btn" onclick="showPage('age')">← Chapitre précédent</button>
+                <div class="nav-center">Chapitre 6</div>
+                <button class="nav-page-btn" onclick="showPage('repartition')">Chapitre suivant →</button>
+            </div>
         </section>
 
         <!-- 07 - Répartition de l'eau (Page 23) -->
         <section id="repartition">
             <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
             <h2 class="page-title">07 - Répartition de l'eau sur la planète bleue</h2>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=23" type="application/pdf"></iframe>
+            <div id="page-23-container"></div>
+            <div class="navigation-buttons">
+                <button class="nav-page-btn" onclick="showPage('eau')">← Chapitre précédent</button>
+                <div class="nav-center">Chapitre 7</div>
+                <button class="nav-page-btn" onclick="showPage('conclusion')">Chapitre suivant →</button>
+            </div>
         </section>
 
         <!-- 08 - Conclusion (Page 24) -->
         <section id="conclusion">
             <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
             <h2 class="page-title">08 - Conclusion</h2>
-            <iframe class="pdf-viewer" src="La Terre.pdf#page=24" type="application/pdf"></iframe>
+            <div id="page-24-container"></div>
+            <div class="navigation-buttons">
+                <button class="nav-page-btn" onclick="showPage('repartition')">← Chapitre précédent</button>
+                <div class="nav-center">Chapitre 8</div>
+                <button class="nav-page-btn" disabled>Chapitre suivant →</button>
+            </div>
         </section>
     </div>
 
     <script>
+        // Configuration de PDF.js
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        let pdfDoc = null;
+        const scale = 2.0; // Qualité d'affichage
+
+        // ===== ANIMATIONS SOURIS =====
+        const cursor = document.getElementById('cursor');
+        let mouseX = 0, mouseY = 0;
+        const trails = [];
+        const maxTrails = 15;
+
+        // Créer les trainées
+        for (let i = 0; i < maxTrails; i++) {
+            const trail = document.createElement('div');
+            trail.className = 'custom-cursor-trail';
+            document.body.appendChild(trail);
+            trails.push({
+                element: trail,
+                x: 0,
+                y: 0
+            });
+        }
+
+        // Suivre la souris - synchronisation instantanée
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Position instantanée du curseur principal
+            cursor.style.left = mouseX + 'px';
+            cursor.style.top = mouseY + 'px';
+            
+            // Créer des particules occasionnellement
+            if (Math.random() > 0.95) {
+                createParticle(e.clientX, e.clientY);
+            }
+        });
+
+        // Animation fluide des trainées uniquement
+        function animateCursor() {
+            // Animer les trainées avec retard
+            trails.forEach((trail, index) => {
+                const nextTrail = index === 0 ? { x: mouseX, y: mouseY } : trails[index - 1];
+                
+                trail.x += (nextTrail.x - trail.x) / (2 + index * 0.3);
+                trail.y += (nextTrail.y - trail.y) / (2 + index * 0.3);
+                
+                trail.element.style.left = trail.x + 'px';
+                trail.element.style.top = trail.y + 'px';
+                trail.element.style.opacity = (maxTrails - index) / maxTrails * 0.6;
+            });
+
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Effet de clic
+        document.addEventListener('click', (e) => {
+            // Effet sur le curseur
+            cursor.classList.add('click');
+            setTimeout(() => cursor.classList.remove('click'), 200);
+
+            // Créer une onde de choc
+            createRipple(e.clientX, e.clientY);
+
+            // Créer des particules
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const angle = (Math.PI * 2 * i) / 8;
+                    const distance = 30;
+                    const x = e.clientX + Math.cos(angle) * distance;
+                    const y = e.clientY + Math.sin(angle) * distance;
+                    createParticle(x, y);
+                }, i * 30);
+            }
+        });
+
+        // Créer une onde de choc
+        function createRipple(x, y) {
+            const ripple = document.createElement('div');
+            ripple.className = 'click-ripple';
+            ripple.style.left = (x - 50) + 'px';
+            ripple.style.top = (y - 50) + 'px';
+            document.body.appendChild(ripple);
+
+            setTimeout(() => ripple.remove(), 600);
+        }
+
+        // Créer une particule
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            
+            // Direction aléatoire
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.random() * 50 + 30;
+            const tx = Math.cos(angle) * distance;
+            const ty = Math.sin(angle) * distance;
+            
+            particle.style.setProperty('--tx', tx + 'px');
+            particle.style.setProperty('--ty', ty + 'px');
+            
+            document.body.appendChild(particle);
+
+            setTimeout(() => particle.remove(), 1500);
+        }
+
+        // Agrandir le curseur sur les boutons
+        const interactiveElements = document.querySelectorAll('button, a, .nav-card, .sommaire-btn');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+                cursor.style.borderColor = '#00f2fe';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                cursor.style.borderColor = '#4facfe';
+            });
+        });
+
+        // ===== FIN ANIMATIONS SOURIS =====
+
+        // Charger le PDF
+        const loadingTask = pdfjsLib.getDocument('La Terre.pdf');
+        loadingTask.promise.then(function(pdf) {
+            pdfDoc = pdf;
+            console.log('PDF chargé avec succès');
+            
+            // Charger la première page par défaut
+            renderPage(1, 'page-1-container');
+            renderPage(2, 'page-2-container');
+        }).catch(function(error) {
+            console.error('Erreur de chargement du PDF:', error);
+        });
+
+        // Fonction pour rendre une page du PDF
+        function renderPage(pageNum, containerId) {
+            const container = document.getElementById(containerId);
+            
+            if (!pdfDoc) {
+                container.innerHTML = '<div class="loading">Chargement du PDF...</div>';
+                setTimeout(() => renderPage(pageNum, containerId), 500);
+                return;
+            }
+
+            pdfDoc.getPage(pageNum).then(function(page) {
+                const viewport = page.getViewport({ scale: scale });
+                const canvas = document.createElement('canvas');
+                const context = canvas.getContext('2d');
+                
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+
+                const renderContext = {
+                    canvasContext: context,
+                    viewport: viewport
+                };
+
+                container.innerHTML = '';
+                container.appendChild(canvas);
+
+                page.render(renderContext);
+            });
+        }
+
+        // Fonction pour afficher une section
         function showPage(pageId) {
             // Masquer toutes les sections
             document.querySelectorAll('section').forEach(section => {
@@ -367,18 +679,30 @@
             if (targetSection) {
                 targetSection.classList.add('active');
                 window.scrollTo(0, 0);
+
+                // Charger les pages PDF nécessaires selon la section
+                const pageMapping = {
+                    'accueil': [1],
+                    'sommaire': [2],
+                    'intro': [3],
+                    'forme': [4, 5],
+                    'reperage': [6],
+                    'metre': [7, 8, 9, 10],
+                    'place': [11, 12, 13, 14, 15],
+                    'age': [16, 17, 18, 19, 20],
+                    'eau': [21, 22],
+                    'repartition': [23],
+                    'conclusion': [24]
+                };
+
+                const pages = pageMapping[pageId];
+                if (pages) {
+                    pages.forEach(pageNum => {
+                        renderPage(pageNum, `page-${pageNum}-container`);
+                    });
+                }
             }
         }
-
-        // Vérifier si le PDF est chargé correctement
-        window.addEventListener('load', function() {
-            const iframes = document.querySelectorAll('iframe.pdf-viewer');
-            iframes.forEach(iframe => {
-                iframe.onerror = function() {
-                    console.error('Erreur de chargement du PDF');
-                };
-            });
-        });
     </script>
 </body>
 </html>
