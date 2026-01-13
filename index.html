@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>La Terre – Présentation</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f0f0f0; }
+    header { background:#0b3c5d; color:white; padding:15px; }
+    nav button { margin:5px; padding:10px; cursor:pointer; }
+    section { display:none; padding:20px; }
+    section.active { display:block; }
+    img { width:100%; max-width:900px; margin:15px auto; display:block; box-shadow:0 0 10px rgba(0,0,0,0.2); }
+    .sommaire button { display:block; width:100%; padding:12px; margin:6px 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>La Terre</h1>
+  <nav>
+    <button onclick="showPage('p1')">Accueil</button>
+    <button onclick="showPage('sommaire')">Sommaire</button>
+  </nav>
+</header>
+
+<section id="p1" class="active">
+  <img src="page_1.png">
+</section>
+
+<section id="sommaire" class="sommaire">
+  <img src="page_2.png">
+  <button onclick="showPage('p3')">0 – Introduction</button>
+  <button onclick="showPage('p4')">01 – La forme de la Terre</button>
+  <button onclick="showPage('p6')">03 – Circonférence & mètre</button>
+  <button onclick="showPage('p7')">04 – Place de la Terre & Lune</button>
+  <button onclick="showPage('p11')">05 – Âge de la Terre</button>
+  <button onclick="showPage('p16')">06 – Eau liquide</button>
+  <button onclick="showPage('p20')">07 – Répartition de l’eau</button>
+  <button onclick="showPage('p23')">08 – Conclusion</button>
+</section>
+
+<section id="p3">
+  <img src="page_3.png">
+</section>
+
+<section id="p4">
+  <img src="page_4.png">
+  <img src="page_5.png">
+</section>
+
+<section id="p6">
+  <img src="page_6.png">
+</section>
+
+<section id="p7">
+  <img src="page_7.png">
+  <img src="page_8.png">
+  <img src="page_9.png">
+  <img src="page_10.png">
+</section>
+
+<section id="p11">
+  <img src="page_11.png">
+  <img src="page_12.png">
+  <img src="page_13.png">
+  <img src="page_14.png">
+  <img src="page_15.png">
+</section>
+
+<section id="p16">
+  <img src="page_16.png">
+  <img src="page_17.png">
+  <img src="page_18.png">
+  <img src="page_19.png">
+</section>
+
+<section id="p20">
+  <img src="page_20.png">
+  <img src="page_21.png">
+  <img src="page_22.png">
+</section>
+
+<section id="p23">
+  <img src="page_23.png">
+</section>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+</script>
+
+</body>
+</html>
