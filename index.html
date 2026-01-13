@@ -1,96 +1,384 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>La Terre – Présentation</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin:0; background:#f0f0f0; }
-    header { background:#0b3c5d; color:white; padding:15px; }
-    nav button { margin:5px; padding:10px; cursor:pointer; }
-    section { display:none; padding:20px; }
-    section.active { display:block; }
-    img { width:100%; max-width:900px; margin:15px auto; display:block; box-shadow:0 0 10px rgba(0,0,0,0.2); }
-    .sommaire button { display:block; width:100%; padding:12px; margin:6px 0; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Terre - Présentation Interactive</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav button {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: #0f2027;
+            border: none;
+            padding: 12px 25px;
+            margin: 5px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+        }
+
+        nav button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(79, 172, 254, 0.5);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.5s ease;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pdf-viewer {
+            width: 100%;
+            height: 80vh;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .sommaire-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .sommaire-btn {
+            background: rgba(79, 172, 254, 0.15);
+            border: 2px solid #4facfe;
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .sommaire-btn:hover {
+            background: rgba(79, 172, 254, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.4);
+        }
+
+        .sommaire-btn span {
+            display: block;
+            color: #4facfe;
+            font-size: 1.5em;
+            margin-bottom: 8px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #4facfe;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(79, 172, 254, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .page-title {
+            font-size: 2em;
+            color: #4facfe;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4facfe;
+        }
+
+        .info-box {
+            background: rgba(79, 172, 254, 0.1);
+            border-left: 4px solid #4facfe;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .error-message {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 100, 100, 0.2);
+            border: 2px solid #ff6464;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .error-message h3 {
+            color: #ff6464;
+            margin-bottom: 15px;
+        }
+
+        .instructions {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .instructions h3 {
+            color: #00f2fe;
+            margin-bottom: 15px;
+        }
+
+        .instructions ol {
+            margin-left: 25px;
+        }
+
+        .instructions li {
+            margin: 10px 0;
+        }
+
+        .instructions code {
+            background: rgba(79, 172, 254, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #4facfe;
+        }
+    </style>
 </head>
 <body>
+    <header>
+        <h1>🌍 LA TERRE</h1>
+        <p style="font-size: 1.2em; color: #a0d8f1;">Un Astre Singulier</p>
+        <nav>
+            <button onclick="showPage('accueil')">🏠 Accueil</button>
+            <button onclick="showPage('sommaire')">📑 Sommaire</button>
+        </nav>
+    </header>
 
-<header>
-  <h1>La Terre</h1>
-  <nav>
-    <button onclick="showPage('p1')">Accueil</button>
-    <button onclick="showPage('sommaire')">Sommaire</button>
-  </nav>
-</header>
+    <div class="container">
+        <!-- Page d'accueil (Page 1 du PDF) -->
+        <section id="accueil" class="active">
+            <h2 class="page-title">Page de Garde</h2>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=1" type="application/pdf"></iframe>
+            
+            <div class="info-box" style="margin-top: 20px;">
+                <h3>⚠️ Si le PDF ne s'affiche pas :</h3>
+                <p>1. Assurez-vous que le fichier <code>La Terre.pdf</code> est dans le même dossier que <code>index.html</code></p>
+                <p>2. Sur GitHub Pages, le PDF doit être uploadé dans votre dépôt</p>
+                <p>3. Vérifiez que le nom du fichier est exactement : <strong>La Terre.pdf</strong></p>
+            </div>
+        </section>
 
-<section id="p1" class="active">
-  <img src="page_1.png">
-</section>
+        <!-- Sommaire (Page 2 du PDF) -->
+        <section id="sommaire">
+            <h2 class="page-title">Sommaire</h2>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=2" type="application/pdf"></iframe>
+            
+            <div class="sommaire-grid">
+                <button class="sommaire-btn" onclick="showPage('intro')">
+                    <span>0️⃣</span>
+                    Introduction
+                </button>
+                <button class="sommaire-btn" onclick="showPage('forme')">
+                    <span>0️⃣1️⃣</span>
+                    La forme de la Terre
+                </button>
+                <button class="sommaire-btn" onclick="showPage('reperage')">
+                    <span>0️⃣2️⃣</span>
+                    Se repérer sur Terre
+                </button>
+                <button class="sommaire-btn" onclick="showPage('metre')">
+                    <span>0️⃣3️⃣</span>
+                    Circonférence & Mètre
+                </button>
+                <button class="sommaire-btn" onclick="showPage('place')">
+                    <span>0️⃣4️⃣</span>
+                    Place de la Terre & Lune
+                </button>
+                <button class="sommaire-btn" onclick="showPage('age')">
+                    <span>0️⃣5️⃣</span>
+                    Âge de la Terre
+                </button>
+                <button class="sommaire-btn" onclick="showPage('eau')">
+                    <span>0️⃣6️⃣</span>
+                    Eau liquide
+                </button>
+                <button class="sommaire-btn" onclick="showPage('repartition')">
+                    <span>0️⃣7️⃣</span>
+                    Répartition de l'eau
+                </button>
+                <button class="sommaire-btn" onclick="showPage('conclusion')">
+                    <span>0️⃣8️⃣</span>
+                    Conclusion
+                </button>
+            </div>
+        </section>
 
-<section id="sommaire" class="sommaire">
-  <img src="page_2.png">
-  <button onclick="showPage('p3')">0 – Introduction</button>
-  <button onclick="showPage('p4')">01 – La forme de la Terre</button>
-  <button onclick="showPage('p6')">03 – Circonférence & mètre</button>
-  <button onclick="showPage('p7')">04 – Place de la Terre & Lune</button>
-  <button onclick="showPage('p11')">05 – Âge de la Terre</button>
-  <button onclick="showPage('p16')">06 – Eau liquide</button>
-  <button onclick="showPage('p20')">07 – Répartition de l’eau</button>
-  <button onclick="showPage('p23')">08 – Conclusion</button>
-</section>
+        <!-- 0 - Introduction (Page 3) -->
+        <section id="intro">
+            <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
+            <h2 class="page-title">0 - Introduction</h2>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=3" type="application/pdf"></iframe>
+        </section>
 
-<section id="p3">
-  <img src="page_3.png">
-</section>
+        <!-- 01 - La forme de la Terre (Pages 4-5) -->
+        <section id="forme">
+            <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
+            <h2 class="page-title">01 - La forme de la Terre</h2>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=4" type="application/pdf" style="margin-bottom: 20px;"></iframe>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=5" type="application/pdf"></iframe>
+        </section>
 
-<section id="p4">
-  <img src="page_4.png">
-  <img src="page_5.png">
-</section>
+        <!-- 02 - Se repérer sur Terre (Page 6) -->
+        <section id="reperage">
+            <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
+            <h2 class="page-title">02 - Se repérer sur Terre</h2>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=6" type="application/pdf"></iframe>
+        </section>
 
-<section id="p6">
-  <img src="page_6.png">
-</section>
+        <!-- 03 - Circonférence & Mètre (Pages 7-10) -->
+        <section id="metre">
+            <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
+            <h2 class="page-title">03 - La circonférence de la Terre pour définir le mètre</h2>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=7" type="application/pdf" style="margin-bottom: 20px;"></iframe>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=8" type="application/pdf" style="margin-bottom: 20px;"></iframe>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=9" type="application/pdf" style="margin-bottom: 20px;"></iframe>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=10" type="application/pdf"></iframe>
+        </section>
 
-<section id="p7">
-  <img src="page_7.png">
-  <img src="page_8.png">
-  <img src="page_9.png">
-  <img src="page_10.png">
-</section>
+        <!-- 04 - Place de la Terre & Lune (Pages 11-15) -->
+        <section id="place">
+            <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
+            <h2 class="page-title">04 - La place de la Terre & L'aspect de la Lune</h2>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=11" type="application/pdf" style="margin-bottom: 20px;"></iframe>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=12" type="application/pdf" style="margin-bottom: 20px;"></iframe>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=13" type="application/pdf" style="margin-bottom: 20px;"></iframe>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=14" type="application/pdf" style="margin-bottom: 20px;"></iframe>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=15" type="application/pdf"></iframe>
+        </section>
 
-<section id="p11">
-  <img src="page_11.png">
-  <img src="page_12.png">
-  <img src="page_13.png">
-  <img src="page_14.png">
-  <img src="page_15.png">
-</section>
+        <!-- 05 - Âge de la Terre (Pages 16-20) -->
+        <section id="age">
+            <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
+            <h2 class="page-title">05 - L'âge de la Terre</h2>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=16" type="application/pdf" style="margin-bottom: 20px;"></iframe>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=17" type="application/pdf" style="margin-bottom: 20px;"></iframe>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=18" type="application/pdf" style="margin-bottom: 20px;"></iframe>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=19" type="application/pdf" style="margin-bottom: 20px;"></iframe>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=20" type="application/pdf"></iframe>
+        </section>
 
-<section id="p16">
-  <img src="page_16.png">
-  <img src="page_17.png">
-  <img src="page_18.png">
-  <img src="page_19.png">
-</section>
+        <!-- 06 - Eau liquide (Pages 21-22) -->
+        <section id="eau">
+            <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
+            <h2 class="page-title">06 - L'eau liquide : indispensable à la vie sur Terre</h2>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=21" type="application/pdf" style="margin-bottom: 20px;"></iframe>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=22" type="application/pdf"></iframe>
+        </section>
 
-<section id="p20">
-  <img src="page_20.png">
-  <img src="page_21.png">
-  <img src="page_22.png">
-</section>
+        <!-- 07 - Répartition de l'eau (Page 23) -->
+        <section id="repartition">
+            <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
+            <h2 class="page-title">07 - Répartition de l'eau sur la planète bleue</h2>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=23" type="application/pdf"></iframe>
+        </section>
 
-<section id="p23">
-  <img src="page_23.png">
-</section>
+        <!-- 08 - Conclusion (Page 24) -->
+        <section id="conclusion">
+            <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
+            <h2 class="page-title">08 - Conclusion</h2>
+            <iframe class="pdf-viewer" src="La Terre.pdf#page=24" type="application/pdf"></iframe>
+        </section>
+    </div>
 
-<script>
-  function showPage(id) {
-    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    window.scrollTo(0,0);
-  }
-</script>
+    <script>
+        function showPage(pageId) {
+            // Masquer toutes les sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Afficher la section demandée
+            const targetSection = document.getElementById(pageId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
 
+        // Vérifier si le PDF est chargé correctement
+        window.addEventListener('load', function() {
+            const iframes = document.querySelectorAll('iframe.pdf-viewer');
+            iframes.forEach(iframe => {
+                iframe.onerror = function() {
+                    console.error('Erreur de chargement du PDF');
+                };
+            });
+        });
+    </script>
 </body>
 </html>
