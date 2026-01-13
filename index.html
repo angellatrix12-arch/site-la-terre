@@ -104,9 +104,54 @@
             text-align: center;
             backdrop-filter: blur(10px);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-            position: sticky;
+            position: fixed;
             top: 0;
+            left: 0;
+            right: 0;
             z-index: 100;
+            transition: transform 0.4s ease;
+        }
+
+        header.hidden {
+            transform: translateY(-100%);
+        }
+
+        .header-toggle {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: #0f2027;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 0 0 15px 15px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 101;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+        }
+
+        .header-toggle:hover {
+            padding-bottom: 12px;
+            box-shadow: 0 6px 25px rgba(79, 172, 254, 0.5);
+        }
+
+        .header-toggle.header-visible {
+            top: 0;
+        }
+
+        body.header-hidden .container {
+            padding-top: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-top: 180px;
+            transition: padding-top 0.4s ease;
         }
 
         h1 {
@@ -141,11 +186,7 @@
             box-shadow: 0 6px 25px rgba(79, 172, 254, 0.5);
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
+
 
         section {
             display: none;
@@ -305,7 +346,12 @@
     <!-- Curseur personnalisé -->
     <div class="custom-cursor" id="cursor"></div>
     
-    <header>
+    <!-- Bouton toggle header -->
+    <button class="header-toggle" id="headerToggle" onclick="toggleHeader()">
+        ▼ Masquer le menu
+    </button>
+    
+    <header id="mainHeader">
         <h1>🌍 LA TERRE</h1>
         <p style="font-size: 1.2em; color: #a0d8f1;">Un Astre Singulier</p>
         <nav>
@@ -499,6 +545,27 @@
     </div>
 
     <script>
+        // ===== TOGGLE HEADER =====
+        function toggleHeader() {
+            const header = document.getElementById('mainHeader');
+            const toggleBtn = document.getElementById('headerToggle');
+            const body = document.body;
+            
+            if (header.classList.contains('hidden')) {
+                // Afficher le header
+                header.classList.remove('hidden');
+                toggleBtn.innerHTML = '▼ Masquer le menu';
+                body.classList.remove('header-hidden');
+            } else {
+                // Masquer le header
+                header.classList.add('hidden');
+                toggleBtn.innerHTML = '▲ Afficher le menu';
+                body.classList.add('header-hidden');
+            }
+        }
+
+        // ===== FIN TOGGLE HEADER =====
+
         // Configuration de PDF.js
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
