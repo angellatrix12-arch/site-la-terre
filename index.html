@@ -119,9 +119,9 @@
 
         .header-toggle {
             position: fixed;
-            top: 135px;
-            left: 50%;
-            transform: translateX(-50%);
+            top: 20px;
+            right: 20px;
+            transform: none;
             background: linear-gradient(45deg, #4facfe, #00f2fe);
             color: #0f2027;
             border: none;
@@ -134,10 +134,9 @@
             box-shadow: 0 4px 15px rgba(79, 172, 254, 0.5);
         }
 
-        .header-toggle:hover {
-            transform: translateX(-50%) scale(1.05);
-            box-shadow: 0 6px 25px rgba(79, 172, 254, 0.7);
-        }
+       .header-toggle:hover {
+    transform: scale(1.05);
+}
 
         body.header-hidden .header-toggle {
             top: 10px;
@@ -406,13 +405,10 @@
                 <button class="sommaire-btn" onclick="showPage('eau')">
                     <span>0️⃣6️⃣</span>
                     Eau liquide
-                </button>
-                <button class="sommaire-btn" onclick="showPage('repartition')">
-                    <span>0️⃣7️⃣</span>
-                    Répartition de l'eau
+            
                 </button>
                 <button class="sommaire-btn" onclick="showPage('conclusion')">
-                    <span>0️⃣8️⃣</span>
+                    <span>0️⃣7️⃣</span>
                     Conclusion
                 </button>
             </div>
@@ -491,7 +487,7 @@
             </div>
         </section>
 
-        <!-- 05 - Âge de la Terre (Pages 16-20) -->
+        <!-- 05 - Âge de la Terre (Pages 16-19) -->
         <section id="age">
             <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
             <h2 class="page-title">05 - L'âge de la Terre</h2>
@@ -499,7 +495,6 @@
             <div id="page-17-container"></div>
             <div id="page-18-container"></div>
             <div id="page-19-container"></div>
-            <div id="page-20-container"></div>
             <div class="navigation-buttons">
                 <button class="nav-page-btn" onclick="showPage('place')">← Chapitre précédent</button>
                 <div class="nav-center">Chapitre 5</div>
@@ -510,36 +505,26 @@
         <!-- 06 - Eau liquide (Pages 21-22) -->
         <section id="eau">
             <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
-            <h2 class="page-title">06 - L'eau liquide : indispensable à la vie sur Terre</h2>
+        <h2 class="page-title">06 - L'eau liquide et sa répartition sur Terre</h2>
+            <div id="page-20-container"></div>
             <div id="page-21-container"></div>
             <div id="page-22-container"></div>
+
             <div class="navigation-buttons">
                 <button class="nav-page-btn" onclick="showPage('age')">← Chapitre précédent</button>
                 <div class="nav-center">Chapitre 6</div>
-                <button class="nav-page-btn" onclick="showPage('repartition')">Chapitre suivant →</button>
-            </div>
-        </section>
-
-        <!-- 07 - Répartition de l'eau (Page 23) -->
-        <section id="repartition">
-            <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
-            <h2 class="page-title">07 - Répartition de l'eau sur la planète bleue</h2>
-            <div id="page-23-container"></div>
-            <div class="navigation-buttons">
-                <button class="nav-page-btn" onclick="showPage('eau')">← Chapitre précédent</button>
-                <div class="nav-center">Chapitre 7</div>
                 <button class="nav-page-btn" onclick="showPage('conclusion')">Chapitre suivant →</button>
             </div>
-        </section>
+        </section>     
 
-        <!-- 08 - Conclusion (Page 24) -->
+        <!-- 08 - Conclusion (Page 23) -->
         <section id="conclusion">
             <button class="back-btn" onclick="showPage('sommaire')">← Retour au sommaire</button>
-            <h2 class="page-title">08 - Conclusion</h2>
-            <div id="page-24-container"></div>
+            <h2 class="page-title">07 - Conclusion</h2>
+            <div id="page-23-container"></div>
             <div class="navigation-buttons">
-                <button class="nav-page-btn" onclick="showPage('repartition')">← Chapitre précédent</button>
-                <div class="nav-center">Chapitre 8</div>
+            <button class="nav-page-btn" onclick="showPage('eau')">← Chapitre précédent</button>
+                <div class="nav-center">Chapitre 7</div>
                 <button class="nav-page-btn" disabled>Chapitre suivant →</button>
             </div>
         </section>
@@ -749,19 +734,19 @@
                 window.scrollTo(0, 0);
 
                 // Charger les pages PDF nécessaires selon la section
-                const pageMapping = {
-                    'accueil': [1],
-                    'sommaire': [2],
-                    'intro': [3],
-                    'forme': [4, 5],
-                    'reperage': [6],
-                    'metre': [7, 8, 9, 10],
-                    'place': [11, 12, 13, 14, 15],
-                    'age': [16, 17, 18, 19, 20],
-                    'eau': [21, 22],
-                    'repartition': [23],
-                    'conclusion': [24]
-                };
+              const pageMapping = {
+    'accueil': [1],
+    'sommaire': [2],
+    'intro': [3],
+    'forme': [4, 5],
+    'reperage': [6],
+    'metre': [7, 8, 9, 10],
+    'place': [11, 12, 13, 14, 15],
+    'age': [16, 17, 18, 19],
+    'eau': [20, 21, 22],
+    'conclusion': [23]
+};
+
 
                 const pages = pageMapping[pageId];
                 if (pages) {
@@ -774,3 +759,4 @@
     </script>
 </body>
 </html>
+
